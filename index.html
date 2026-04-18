@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>澎湖黃金海岸民宿｜美食地圖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<style>
+body { margin:0; font-family: Arial;}
+#map { height:100vh;}
+.title {
+position:absolute;
+top:10px;
+left:10px;
+background:#fff;
+padding:10px 15px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,0.2);
+z-index:1000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="title">🌴 澎湖黃金海岸民宿｜美食地圖</div>
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+var map = L.map('map').setView([23.57,119.57],13);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+var shops = [
+["及林春咖啡館","https://www.google.com/maps/search/?api=1&query=及林春咖啡館"],
+["日新餐廳","https://www.google.com/maps/search/?api=1&query=日新餐廳 澎湖"],
+["阿霜小吃部","https://www.google.com/maps/search/?api=1&query=阿霜小吃部 澎湖"],
+["龍星餐廳","https://www.google.com/maps/search/?api=1&query=龍星餐廳 澎湖"],
+["建國炸粿","https://www.google.com/maps/search/?api=1&query=建國炸粿 澎湖"],
+["三哥雞排","https://www.google.com/maps/search/?api=1&query=三哥雞排 澎湖"],
+["永珅鹹酥雞","https://www.google.com/maps/search/?api=1&query=永珅鹹酥雞 澎湖"],
+["蛋黃麵","https://www.google.com/maps/search/?api=1&query=蛋黃麵 澎湖"],
+["吳媽媽小吃","https://www.google.com/maps/search/?api=1&query=吳媽媽小吃 澎湖"],
+["那朵蛋餅","https://www.google.com/maps/search/?api=1&query=那朵蛋餅 澎湖"],
+["鮪魚哥生魚片","https://www.google.com/maps/search/?api=1&query=鮪魚哥生魚片 澎湖"]
+];
+
+shops.forEach(s=>{
+  var lat = 23.57 + (Math.random()-0.5)*0.08;
+  var lng = 119.57 + (Math.random()-0.5)*0.08;
+
+  L.marker([lat,lng]).addTo(map)
+  .bindPopup(`<b>${s[0]}</b><br><a href="${s[1]}" target="_blank">導航</a>`);
+});
+</script>
+
+</body>
+</html>
